@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Modern Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcementBar">
+        <p>Free delivery on orders above ₦50,000</p>
+        <button id="closeAnnouncement"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">Modern<span>Store</span></a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products, categories...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <a href="account.html" class="action-btn"><i class="far fa-user"></i></a>
+                <a href="wishlist.html" class="action-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </a>
+                <a href="cart.html" class="action-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="shop.html?cat=electronics">Electronics</a></li>
+                <li><a href="shop.html?cat=fashion">Fashion</a></li>
+                <li><a href="shop.html?filter=deals">Deals</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        
+        <div class="container section">
+            <div class="shop-header">
+                <h2>Shop All Products</h2>
+                <div class="shop-controls">
+                    <select id="sortSelect" class="form-select">
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                    <div class="view-controls">
+                        <button id="gridViewBtn" class="active"><i class="fas fa-th"></i></button>
+                        <button id="listViewBtn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-layout">
+                <aside class="sidebar-filters">
+                    <h3>Filters <button id="clearFilters" class="btn-link">Clear All</button></h3>
+                    
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <ul id="categoryFilterList"></ul>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <input type="range" id="priceRange" min="0" max="1000000" step="10000">
+                        <div class="price-display">Up to ₦<span id="priceValue">1,000,000</span></div>
+                    </div>
+                </aside>
+                
+                <div class="shop-main">
+                    <div class="product-grid" id="shopGrid"></div>
+                    <div id="noResults" class="hidden">
+                        <h3>No products found matching your criteria.</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>ModernStore</h3>
+                <p>Your premium destination for quality products with exceptional customer service.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Deals</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +234 800 123 4567</li>
+                    <li><i class="fas fa-envelope"></i> support@modernstore.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 ModernStore. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script src='js/filters.js'></script>
+</body>
+</html>
